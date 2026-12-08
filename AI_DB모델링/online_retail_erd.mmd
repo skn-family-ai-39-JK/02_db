@@ -1,0 +1,24 @@
+erDiagram
+    customers ||..o{ orders : places
+    orders ||--|{ order_items : contains
+    products ||..o{ order_items : appears_in
+
+    customers {
+        int customer_id PK
+    }
+    products {
+        varchar(32) stock_code PK
+        varchar(255) product_name
+    }
+    orders {
+        varchar(32) invoice_no PK
+        datetime invoice_date
+        int customer_id FK
+    }
+    order_items {
+        varchar(32) invoice_no PK, FK
+        int line_no PK
+        varchar(32) stock_code FK
+        int quantity
+        decimal unit_price "DECIMAL(13,3)"
+    }
